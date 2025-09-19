@@ -1,0 +1,39 @@
+﻿@model XMLValidator.Models.XMLandSchemaFileUpload
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">XML Validator</h1>
+    <form asp-controller="Home" asp-action="" method="post" enctype="multipart/form-data">
+        <table class="table table-borderless">
+            <tbody>
+                <tr>
+                    <td>
+                        <label asp-for="SchemaFile"></label>
+                    </td>
+                    <td>
+                        <input asp-for="SchemaFile" type="file" accept=".xsd" class="form-control" required>
+                        <span asp-validation-for="SchemaFile" class="text-danger"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label asp-for="XmlFile"></label>
+                    </td>
+                    <td>
+                        <input asp-for="XmlFile" type="file" accept=".xml" class="form-control" required>
+                        <span asp-validation-for="XmlFile" class="text-danger"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>                        
+                        <button type="submit" class="btn btn-primary">Upload</button>
+                    </td>
+                    <td>                        
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </form>
+</div>
